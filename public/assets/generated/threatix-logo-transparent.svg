@@ -1,0 +1,48 @@
+<svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradientCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0080ff;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradientPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a500ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff00ff;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Shield background -->
+  <g filter="url(#glow)">
+    <!-- Shield shape -->
+    <path d="M 30 15 L 80 15 L 80 50 Q 55 75 30 60 Z" fill="url(#gradientCyan)" opacity="0.3" stroke="url(#gradientCyan)" stroke-width="2"/>
+    
+    <!-- Inner shield detail -->
+    <path d="M 40 25 L 70 25 L 70 45 Q 55 60 40 50 Z" fill="none" stroke="url(#gradientPurple)" stroke-width="1.5" opacity="0.8"/>
+    
+    <!-- Threat indicator -->
+    <circle cx="55" cy="38" r="8" fill="none" stroke="url(#gradientCyan)" stroke-width="1.5" opacity="0.9"/>
+    <circle cx="55" cy="38" r="4" fill="url(#gradientPurple)" opacity="0.8"/>
+    
+    <!-- Scan lines -->
+    <line x1="40" y1="20" x2="70" y2="20" stroke="url(#gradientCyan)" stroke-width="1" opacity="0.6"/>
+    <line x1="38" y1="28" x2="72" y2="28" stroke="url(#gradientCyan)" stroke-width="1" opacity="0.5"/>
+    <line x1="40" y1="55" x2="70" y2="55" stroke="url(#gradientCyan)" stroke-width="1" opacity="0.6"/>
+  </g>
+  
+  <!-- Text: THREATIX -->
+  <g filter="url(#glow)">
+    <text x="110" y="50" font-family="Arial, sans-serif" font-size="48" font-weight="bold" letter-spacing="2">
+      <tspan fill="url(#gradientCyan)">THREAT</tspan><tspan fill="url(#gradientPurple)">IX</tspan>
+    </text>
+  </g>
+  
+  <!-- Decorative lines -->
+  <line x1="100" y1="65" x2="300" y2="65" stroke="url(#gradientCyan)" stroke-width="1" opacity="0.4"/>
+  <line x1="100" y1="70" x2="280" y2="70" stroke="url(#gradientPurple)" stroke-width="0.5" opacity="0.3"/>
+</svg>
